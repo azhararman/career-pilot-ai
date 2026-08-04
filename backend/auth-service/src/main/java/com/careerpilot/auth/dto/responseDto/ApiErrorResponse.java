@@ -1,6 +1,7 @@
 package com.careerpilot.auth.dto.responseDto;
 
 import java.time.Instant;
+import java.util.Map;
 
 public record ApiErrorResponse(Instant timestamp,
 
@@ -10,6 +11,8 @@ public record ApiErrorResponse(Instant timestamp,
 
                                String message,
 
-                               String path
+                               String path,
+
+                               Map<String, String>fieldErrors
 ) {
 }

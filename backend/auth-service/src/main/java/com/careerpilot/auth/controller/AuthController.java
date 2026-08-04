@@ -3,6 +3,7 @@ package com.careerpilot.auth.controller;
 import com.careerpilot.auth.dto.requestDto.RegisterRequest;
 import com.careerpilot.auth.dto.responseDto.RegisterResponse;
 import com.careerpilot.auth.service.AuthService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,7 +16,7 @@ public class AuthController {
     }
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
-    public RegisterResponse registerUser(@RequestBody RegisterRequest registerRequest){
+    public RegisterResponse registerUser(@Valid @RequestBody RegisterRequest registerRequest){
         return authService.register(registerRequest);
     }
 }
