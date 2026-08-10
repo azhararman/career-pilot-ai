@@ -18,3 +18,8 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
+jwt:
+  secret-key: 8q9LmN4pRs7UvWxYz1234567890AbCdEfGhIjKlMnOpQrStUvWxYz
+  access-token-expiration: 900000
+  refresh-token-expiration: 604800000

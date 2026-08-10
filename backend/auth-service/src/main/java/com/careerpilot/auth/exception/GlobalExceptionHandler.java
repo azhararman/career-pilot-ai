@@ -2,6 +2,9 @@ package com.careerpilot.auth.exception;
 
 import com.careerpilot.auth.dto.responseDto.ApiErrorResponse;
 import com.careerpilot.auth.enums.ErrorCode;
+import com.careerpilot.auth.exception.security.RefreshTokenExpiredException;
+import com.careerpilot.auth.exception.security.RefreshTokenNotFoundException;
+import com.careerpilot.auth.exception.security.RefreshTokenRevokedException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.FieldError;
@@ -47,10 +50,56 @@ public class GlobalExceptionHandler {
         return new ApiErrorResponse(
                 Instant.now(),
                 HttpStatus.BAD_REQUEST.value(),
-                "VALIDATION_ERROR",
-                "Validation failed",
+                ErrorCode.VALIDATION_ERROR.name(),
+                ErrorMessages.VALIDATION_FAILED,
                 request.getRequestURI(),
                 errors
         );
     }
+    @ExceptionHandler(RefreshTokenNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ApiErrorResponse handleRefreshTokenNotFound(
+            RefreshTokenNotFoundException ex,
+            HttpServletRequest request) {
+
+        return new ApiErrorResponse(
+                Instant.now(),
+                HttpStatus.NOT_FOUND.value(),
+                ErrorCode.REFRESH_TOKEN_NOT_FOUND.name(),
+                ex.getMessage(),
+                request.getRequestURI(),
+                Collections.emptyMap()
+        );
+    }
+    @ExceptionHandler(RefreshTokenExpiredException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public ApiErrorResponse handleRefreshTokenExpiredException(
+            RefreshTokenExpiredException ex,
+            HttpServletRequest request) {
+
+        return new ApiErrorResponse(
+                Instant.now(),
+                HttpStatus.UNAUTHORIZED.value(),
+                ErrorCode.REFRESH_TOKEN_EXPIRED.name(),
+                ex.getMessage(),
+                request.getRequestURI(),
+                Collections.emptyMap()
+        );
+    }
+    @ExceptionHandler(RefreshTokenRevokedException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public ApiErrorResponse handleRefreshTokenRevokedException(
+            RefreshTokenRevokedException ex,
+            HttpServletRequest request) {
+
+        return new ApiErrorResponse(
+                Instant.now(),
+                HttpStatus.UNAUTHORIZED.value(),
+                ErrorCode.REFRESH_TOKEN_REVOKED.name(),
+                ex.getMessage(),
+                request.getRequestURI(),
+                Collections.emptyMap()
+        );
+    }
+
 }

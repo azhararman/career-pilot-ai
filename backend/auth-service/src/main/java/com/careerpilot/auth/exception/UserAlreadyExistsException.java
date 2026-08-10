@@ -2,6 +2,8 @@ package com.careerpilot.auth.exception;
 
 public class UserAlreadyExistsException extends RuntimeException {
     public UserAlreadyExistsException(String email) {
-        super("User already exists with email: " + email);
+        super(String.format("%s : %s",
+                ErrorMessages.USER_ALREADY_EXISTS,
+                email));
     }
 }
